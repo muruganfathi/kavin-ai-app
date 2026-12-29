@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111126">
 <title>Kavin AI</title>
+ <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#111126">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0d0d1b;color:#fff;font-family:Arial,sans-serif}
@@ -148,6 +150,13 @@ function newChat(){
 document.getElementById("input").addEventListener("keydown",e=>{
  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}
 });
+</script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
 </script>
 </body>
 </html>
