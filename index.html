@@ -279,21 +279,46 @@ function choose(btn,name) {
   document.getElementById("mode").textContent = name;
 }
 
-function sendMessage() {
+
+async function sendMessage() {
   const box = document.getElementById("input");
   const q = box.value.trim();
 
-  if(!q) return;
+  if (!q) return;
 
-  addMessage("user",q);
+  addMessage("user", q);
   box.value = "";
 
-  const reply =
-    "உங்கள் செய்தி பெறப்பட்டது. உண்மையான AI பதில்களுக்கு Kavin AI API மற்றும் பாதுகாப்பான Backend இணைப்பு தேவை.";
+  document.getElementById("status").textContent =
+    "🤖 Kavin AI பதில் தயாரிக்கிறது...";
 
-  addMessage("ai",reply);
-  speakLast();
+  try {
+    const response = await fetch(
+      "https://kavin-ai-backend8.onrender.com/api/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: q })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "API Error");
+    }
+
+    addMessage("ai", data.reply);
+    speakLast();
+
+  } catch (error) {
+    addMessage("ai", "AI இணைப்பில் பிழை: " + error.message);
+  }
 }
+
+
 
 function speakLast() {
   if(!("speechSynthesis" in window)) {
