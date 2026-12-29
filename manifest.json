@@ -1,0 +1,11 @@
+
+{
+  "name": "Kavin AI",
+  "short_name": "Kavin AI",
+  "description": "All-in-One AI Assistant",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0d1b",
+  "theme_color": "#111126"
+}
